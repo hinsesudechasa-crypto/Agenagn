@@ -30,11 +30,12 @@ img{display:block;max-width:100%}
   <select id="c"></select>
   <input id="n" placeholder="ርዕስ (ምን ይሸጣል?)">
   <input id="pr" type="number" inputmode="numeric" placeholder="ዋጋ (ብር)">
-  <input id="k" placeholder="ቀበሌ">
-  <input id="s" placeholder="የሰፈር ስም">
+  <input id="k" placeholder="አድራሻ">
+  <input id="s" placeholder="ቀበሌ">
   <input id="ph" type="tel" placeholder="የሻጭ ስልክ">
   <label>የዕቃው ፎቶ <input id="pic" type="file" accept="image/*"></label>
   <label id="ml">የካርታ ፎቶ (ካለ) <input id="map" type="file" accept="image/*"></label>
+  <p>ኮሚሽን፦ ገዢ 2%፣ ሻጭ 2%</p>
   <button id="add">መዝግብ</button>
   <p id="m" role="status"></p>
 </section>
@@ -106,12 +107,12 @@ function draw() {
   $("list").replaceChildren(...a.map(i => {
     const d = el("article"), box = el("div");
     d.append(el("strong", i.n), el("div", Number(i.pr).toLocaleString() + " ብር"),
-      el("div", i.c + (i.k ? " · ቀበሌ " + i.k : "") + (i.s ? " · " + i.s : "")),
+      el("div", i.c + (i.k ? " · አድራሻ፦ " + i.k : "") + (i.s ? " · ቀበሌ፦ " + i.s : "")),
       el("div", "ስልክ፦ " + BROKER));
     if (i.pic) d.append(img(i.pic, "ፎቶ"));
     d.append(btn("ፈልጌዋለሁ", async () => {
       const l = el("a", "ይደውሉ፦ " + BROKER); l.href = "tel:" + BROKER;
-      box.replaceChildren(l);
+      box.replaceChildren(l, el("div", "ኮሚሽን፦ ገዢ 2%፣ ሻጭ 2%"));
     }), box);
     return d;
   }));
@@ -140,7 +141,7 @@ $("add").onclick = async () => {
   const [c, n, pr, k, s, ph] = ["c", "n", "pr", "k", "s", "ph"].map(x => $(x).value.trim());
   const m = $("m");
   if (!n || !pr || !ph) { m.textContent = "ርዕስ፣ ዋጋና ስልክ ያስገቡ።"; return; }
-  if (c === HOUSE && (!k || !s)) { m.textContent = "ቀበሌና የሰፈር ስም ያስፈልጋል።"; return; }
+  if (c === HOUSE && (!k || !s)) { m.textContent = "አድራሻና ቀበሌ ያስፈልጋል።"; return; }
   $("add").disabled = true; m.textContent = "በመላክ ላይ…";
   try {
     const pic = await shrink($("pic").files[0]), map = await shrink($("map").files[0]);
@@ -160,7 +161,7 @@ function sellers() {
   $("sl").replaceChildren(...all.map(x => {
     const d = el("article"), live = shown.some(p => p.id === x.id);
     d.append(el("strong", x.n), el("div", x.c + " · " + x.pr + " ብር"),
-      el("div", "ሻጭ፦ " + x.ph + " · ቀበሌ " + (x.k || "-") + " · " + (x.s || "-")));
+      el("div", "ሻጭ፦ " + x.ph + " · አድራሻ፦ " + (x.k || "-") + " · ቀበሌ፦ " + (x.s || "-")));
     if (x.pic) d.append(el("div", "ፎቶ"), img(x.pic, "ፎቶ"));
     if (x.c === HOUSE) d.append(el("div", x.map ? "ካርታ" : "ካርታ የለውም"));
     if (x.map) d.append(img(x.map, "ካርታ"));
