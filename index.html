@@ -109,7 +109,10 @@ function draw() {
       el("div", i.c + (i.k ? " · ቀበሌ " + i.k : "") + (i.s ? " · " + i.s : "")),
       el("div", "ስልክ፦ " + BROKER));
     if (i.pic) d.append(img(i.pic, "ፎቶ"));
-    d.append(btn("ፈልጌዋለሁ", async () => ask(box, i.n)), box);
+    d.append(btn("ፈልጌዋለሁ", async () => {
+      const l = el("a", "ይደውሉ፦ " + BROKER); l.href = "tel:" + BROKER;
+      box.replaceChildren(l);
+    }), box);
     return d;
   }));
   if (!a.length) $("list").textContent = "ምንም አልተገኘም።";
