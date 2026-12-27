@@ -34,7 +34,7 @@ img{display:block;max-width:100%}
   <input id="s" placeholder="የሰፈር ስም">
   <input id="ph" type="tel" placeholder="የሻጭ ስልክ">
   <label>የዕቃው ፎቶ <input id="pic" type="file" accept="image/*"></label>
-  <label>የካርታ ፎቶ (ካለ) <input id="map" type="file" accept="image/*"></label>
+  <label id="ml">የካርታ ፎቶ (ካለ) <input id="map" type="file" accept="image/*"></label>
   <button id="add">መዝግብ</button>
   <p id="m" role="status"></p>
 </section>
@@ -148,6 +148,9 @@ $("add").onclick = async () => {
   $("add").disabled = false;
 };
 
+const land = () => { const on = $("c").value === HOUSE; $("ml").hidden = !on; if (!on) $("map").value = ""; };
+$("c").onchange = land; land();
+
 // አስተዳዳሪ
 let stops = [], all = [];
 function sellers() {
@@ -156,7 +159,7 @@ function sellers() {
     d.append(el("strong", x.n), el("div", x.c + " · " + x.pr + " ብር"),
       el("div", "ሻጭ፦ " + x.ph + " · ቀበሌ " + (x.k || "-") + " · " + (x.s || "-")));
     if (x.pic) d.append(el("div", "ፎቶ"), img(x.pic, "ፎቶ"));
-    d.append(el("div", x.map ? "ካርታ" : "ካርታ የለውም"));
+    if (x.c === HOUSE) d.append(el("div", x.map ? "ካርታ" : "ካርታ የለውም"));
     if (x.map) d.append(img(x.map, "ካርታ"));
     d.append(btn(live ? "ፈቃድ ሰርዝ" : "ለገዢ ፍቀድ", async () => {
       const r = doc(db, "public", x.id);
