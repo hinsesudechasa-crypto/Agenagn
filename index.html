@@ -94,16 +94,16 @@ $("t3").onclick = () => tab(3);
 // ገዢ
 let shown = [];
 function ask(box, name) {
-  const f = [["የሚፈልጉትን ይጻፉ", "text"], ["አቅሜ እስከ (ብር)", "number"], ["የሚፈልጉት አድራሻ", "text"], ["የሚፈልጉት ቀበሌ", "text"], ["ስልክ ቁጥርዎ", "tel"]]
+  const f = [["የሚፈልጉትን ይጻፉ", "text"], ["አቅሜ እስከ (ብር)", "number"], ["የሚፈልጉት አድራሻ", "text"], ["የሚፈልጉት ቀበሌ", "text"], ["ስልክ ቁጥርዎ", "tel"], ["የሚፈልጉት ስፋት በካሬ ሜትር (m²)", "number"]]
     .map(([p, t]) => { const e = el("input"); e.placeholder = p; e.type = t; return e; });
   const m = el("p"), cat = el("select");
   for (const x of cats) cat.add(new Option(x, x));
-  cat.onchange = () => { for (const e of [f[2], f[3]]) { e.hidden = cat.value !== HOUSE; if (e.hidden) e.value = ""; } };
+  cat.onchange = () => { for (const e of [f[2], f[3], f[5]]) { e.hidden = cat.value !== HOUSE; if (e.hidden) e.value = ""; } };
   cat.onchange();
-  box.replaceChildren(cat, ...f, btn("ላክ", async () => {
-    const [want, am, k, pl, ph] = f.map(e => e.value.trim());
-    if (!want || !am || !ph || (cat.value === HOUSE && (!k || !pl))) { m.textContent = "ሁሉንም ይሙሉ።"; return; }
-    await addDoc(collection(db, "requests"), { n: cat.value, want, am, k, pl, ph, at: serverTimestamp() });
+  box.replaceChildren(cat, ...f.slice(0, 4), f[5], f[4], btn("ላክ", async () => {
+    const [want, am, k, pl, ph, a] = f.map(e => e.value.trim());
+    if (!want || !am || !ph || (cat.value === HOUSE && (!k || !pl || !(a > 0)))) { m.textContent = "ሁሉንም ይሙሉ።"; return; }
+    await addDoc(collection(db, "requests"), { n: cat.value, want, am, k, pl: a ? pl + " · " + a + " m²" : pl, ph, at: serverTimestamp() });
     box.replaceChildren(el("p", "ጥያቄዎ ተልኳል።"));
   }), m);
 }
