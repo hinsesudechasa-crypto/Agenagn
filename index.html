@@ -32,6 +32,8 @@ img{display:block;max-width:100%}
   <input id="pr" type="number" inputmode="numeric" placeholder="ዋጋ (ብር)">
   <input id="k" placeholder="አድራሻ">
   <input id="s" placeholder="ቀበሌ">
+  <input id="sp" placeholder="ሰፈር (ልዩ ቦታ)">
+  <input id="a" type="number" inputmode="decimal" placeholder="ስፋት በካሬ ሜትር (m²)">
   <input id="ph" type="tel" placeholder="የሻጭ ስልክ">
   <label>የዕቃው ፎቶ <input id="pic" type="file" accept="image/*"></label>
   <label id="ml">የካርታ ፎቶ (ካለ) <input id="map" type="file" accept="image/*"></label>
@@ -144,18 +146,20 @@ $("add").onclick = async () => {
   const [c, n, pr, k, s, ph] = ["c", "n", "pr", "k", "s", "ph"].map(x => $(x).value.trim());
   const m = $("m");
   if (!n || !pr || !ph) { m.textContent = "ርዕስ፣ ዋጋና ስልክ ያስገቡ።"; return; }
-  if (c === HOUSE && (!k || !s)) { m.textContent = "አድራሻና ቀበሌ ያስፈልጋል።"; return; }
+  const sp = $("sp").value.trim(), a = $("a").value.trim();
+  if (c === HOUSE && (!k || !s || !sp || !(a > 0))) { m.textContent = "አድራሻ፣ ቀበሌ፣ ሰፈርና ስፋት (m²) ያስፈልጋሉ።"; return; }
+  const place = c === HOUSE ? s + " · ሰፈር፦ " + sp + " · " + a + " m²" : "";
   $("add").disabled = true; m.textContent = "በመላክ ላይ…";
   try {
     const pic = await shrink($("pic").files[0]), map = await shrink($("map").files[0]);
-    await addDoc(collection(db, "listings"), { c, n, pr, k, s, ph, pic, map, at: serverTimestamp() });
-    for (const x of ["n", "pr", "k", "s", "ph", "pic", "map"]) $(x).value = "";
+    await addDoc(collection(db, "listings"), { c, n, pr, k, s: place, ph, pic, map, at: serverTimestamp() });
+    for (const x of ["n", "pr", "k", "s", "sp", "a", "ph", "pic", "map"]) $(x).value = "";
     m.textContent = "ተልኳል። አስተዳዳሪው ካጣራ በኋላ ይታያል።";
   } catch (e) { m.textContent = "አልተሳካም፦ " + (e.code || e.message); }
   $("add").disabled = false;
 };
 
-const land = () => { const on = $("c").value === HOUSE; for (const x of ["ml", "k", "s"]) $(x).hidden = !on; if (!on) for (const x of ["map", "k", "s"]) $(x).value = ""; };
+const land = () => { const on = $("c").value === HOUSE; for (const x of ["ml", "k", "s", "sp", "a"]) $(x).hidden = !on; if (!on) for (const x of ["map", "k", "s", "sp", "a"]) $(x).value = ""; };
 $("c").onchange = land; land();
 
 // አስተዳዳሪ
