@@ -92,13 +92,16 @@ $("t3").onclick = () => tab(3);
 // ገዢ
 let shown = [];
 function ask(box, name) {
-  const f = [["የሚፈልጉትን ይጻፉ", "text"], ["አቅሜ እስከ (ብር)", "number"], ["የሚፈልጉት ቀበሌ", "text"], ["የሚፈልጉት ቦታ / ሰፈር", "text"], ["ስልክ ቁጥርዎ", "tel"]]
+  const f = [["የሚፈልጉትን ይጻፉ", "text"], ["አቅሜ እስከ (ብር)", "number"], ["የሚፈልጉት አድራሻ", "text"], ["የሚፈልጉት ቀበሌ", "text"], ["ስልክ ቁጥርዎ", "tel"]]
     .map(([p, t]) => { const e = el("input"); e.placeholder = p; e.type = t; return e; });
-  const m = el("p");
-  box.replaceChildren(...f, btn("ላክ", async () => {
+  const m = el("p"), cat = el("select");
+  for (const x of cats) cat.add(new Option(x, x));
+  cat.onchange = () => { for (const e of [f[2], f[3]]) { e.hidden = cat.value !== HOUSE; if (e.hidden) e.value = ""; } };
+  cat.onchange();
+  box.replaceChildren(cat, ...f, btn("ላክ", async () => {
     const [want, am, k, pl, ph] = f.map(e => e.value.trim());
-    if (!want || !am || !k || !pl || !ph) { m.textContent = "ሁሉንም ይሙሉ።"; return; }
-    await addDoc(collection(db, "requests"), { n: name, want, am, k, pl, ph, at: serverTimestamp() });
+    if (!want || !am || !ph || (cat.value === HOUSE && (!k || !pl))) { m.textContent = "ሁሉንም ይሙሉ።"; return; }
+    await addDoc(collection(db, "requests"), { n: cat.value, want, am, k, pl, ph, at: serverTimestamp() });
     box.replaceChildren(el("p", "ጥያቄዎ ተልኳል።"));
   }), m);
 }
@@ -152,7 +155,7 @@ $("add").onclick = async () => {
   $("add").disabled = false;
 };
 
-const land = () => { const on = $("c").value === HOUSE; $("ml").hidden = !on; if (!on) $("map").value = ""; };
+const land = () => { const on = $("c").value === HOUSE; for (const x of ["ml", "k", "s"]) $(x).hidden = !on; if (!on) for (const x of ["map", "k", "s"]) $(x).value = ""; };
 $("c").onchange = land; land();
 
 // አስተዳዳሪ
@@ -161,7 +164,7 @@ function sellers() {
   $("sl").replaceChildren(...all.map(x => {
     const d = el("article"), live = shown.some(p => p.id === x.id);
     d.append(el("strong", x.n), el("div", x.c + " · " + x.pr + " ብር"),
-      el("div", "ሻጭ፦ " + x.ph + " · አድራሻ፦ " + (x.k || "-") + " · ቀበሌ፦ " + (x.s || "-")));
+      el("div", "ሻጭ፦ " + x.ph + (x.c === HOUSE ? " · አድራሻ፦ " + (x.k || "-") + " · ቀበሌ፦ " + (x.s || "-") : "")));
     if (x.pic) d.append(el("div", "ፎቶ"), img(x.pic, "ፎቶ"));
     if (x.c === HOUSE) d.append(el("div", x.map ? "ካርታ" : "ካርታ የለውም"));
     if (x.map) d.append(img(x.map, "ካርታ"));
@@ -192,7 +195,7 @@ onAuthStateChanged(auth, user => {
     $("rq").replaceChildren(...s.docs.map(q => {
       const r = q.data(), d = el("article");
       d.append(el("strong", r.n), el("div", "ፍላጎት፦ " + r.want), el("div", "አቅም፦ " + r.am + " ብር"),
-        el("div", "ቀበሌ " + r.k + " · " + r.pl), el("div", "ስልክ፦ " + r.ph),
+        ...(r.k ? [el("div", "አድራሻ፦ " + r.k + " · ቀበሌ፦ " + r.pl)] : []), el("div", "ስልክ፦ " + r.ph),
         btn("አጥፋ", async () => { if (confirm("ይጥፋ?")) await deleteDoc(q.ref); }));
       return d;
     }));
