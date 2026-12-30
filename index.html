@@ -21,6 +21,7 @@ img{display:block;max-width:100%}
 </style>
 </head>
 <body>
+<select id="lang" aria-label="Language"><option value="am">አማርኛ</option><option value="om">Afaan Oromoo</option><option value="en">English</option></select>
 <h1>አገናኝ ገበያ</h1>
 <nav><button id="t1">ገዢ</button><button id="t2">ሻጭ</button><button id="t3">አስተዳዳሪ</button></nav>
 
@@ -73,6 +74,14 @@ const app = initializeApp({
   messagingSenderId: "483155555573",
   appId: "1:483155555573:web:f84d2ca020e3651b3e41bc"
 });
+const D = {"አገናኝ ገበያ": ["Gabaa Walquunnamsiisaa", "Agenagn Market"], "ገዢ": ["Bitaa", "Buyer"], "ሻጭ": ["Gurguraa", "Seller"], "አስተዳዳሪ": ["Bulchaa", "Admin"], "የምፈልገውን ልንገራችሁ": ["Waanan barbaadu isinitti haa himu", "Tell us what you need"], "ሁሉም ዓይነት": ["Gosa hunda", "All types"], "በመጫን ላይ…": ["Fe'aa jira…", "Loading…"], "ቤት / ቦታ": ["Mana / Lafa", "House / Land"], "መኪና": ["Konkolaataa", "Car"], "ዕቃ": ["Meeshaa", "Goods"], "አገልግሎት": ["Tajaajila", "Service"], "ርዕስ (ምን ይሸጣል?)": ["Mata duree (maal gurgurta?)", "Title (what are you selling?)"], "ዋጋ (ብር)": ["Gatii (Birrii)", "Price (Birr)"], "አድራሻ": ["Teessoo", "Address"], "ቀበሌ": ["Ganda", "Kebele"], "ሰፈር (ልዩ ቦታ)": ["Naannoo addaa", "Neighbourhood (special place)"], "ስፋት በካሬ ሜትር (m²)": ["Bal'ina (m²)", "Area (m²)"], "የሻጭ ስልክ": ["Bilbila gurguraa", "Seller phone"], "የዕቃው ፎቶ": ["Suuraa meeshaa", "Item photo"], "የካርታ ፎቶ (ካለ)": ["Suuraa kaartaa (yoo jiraate)", "Map photo (if any)"], "ኮሚሽን፦ ገዢ 2%፣ ሻጭ 2%": ["Komishiinii: Bitaa 2%, Gurguraa 2%", "Commission: buyer 2%, seller 2%"], "መዝግብ": ["Galmeessi", "Submit"], "ኢሜይል": ["Imeelii", "Email"], "የይለፍ ቃል": ["Jecha icciitii", "Password"], "ግባ": ["Seeni", "Sign in"], "ውጣ": ["Ba'i", "Sign out"], "የገዢ ጥያቄዎች": ["Gaaffii bitootaa", "Buyer requests"], "ሻጮች": ["Gurgurtoota", "Sellers"], "የሚፈልጉትን ይጻፉ": ["Waan barbaaddan barreessaa", "Write what you need"], "አቅሜ እስከ (ብር)": ["Dandeettiin koo hanga (Birrii)", "My budget up to (Birr)"], "የሚፈልጉት አድራሻ": ["Teessoo barbaaddan", "Preferred address"], "የሚፈልጉት ቀበሌ": ["Ganda barbaaddan", "Preferred kebele"], "ስልክ ቁጥርዎ": ["Lakkoofsa bilbilaa keessan", "Your phone number"], "የሚፈልጉት ስፋት በካሬ ሜትር (m²)": ["Bal'ina barbaaddan (m²)", "Area you want (m²)"], "ላክ": ["Ergi", "Send"], "ሁሉንም ይሙሉ።": ["Hunda guutaa.", "Please fill in everything."], "ጥያቄዎ ተልኳል።": ["Gaaffiin keessan ergameera.", "Your request was sent."], "ብር": ["Birrii", "Birr"], "ስልክ፦ ": ["Bilbila: ", "Phone: "], "ፎቶ": ["Suuraa", "Photo"], "ፈልጌዋለሁ": ["Nan barbaada", "I want this"], "ይደውሉ፦ ": ["Bilbilaa: ", "Call: "], "ምንም አልተገኘም።": ["Homaa hin argamne.", "Nothing found."], "መጫን አልተቻለም፦ ": ["Fe'uun hin danda'amne: ", "Could not load: "], "አልተሳካም፦ ": ["Hin milkoofne: ", "Failed: "], "ርዕስ፣ ዋጋና ስልክ ያስገቡ።": ["Mata duree, gatii fi bilbila galchaa.", "Enter title, price and phone."], "አድራሻ፣ ቀበሌ፣ ሰፈርና ስፋት (m²) ያስፈልጋሉ።": ["Teessoo, ganda, naannoo fi bal'inni (m²) barbaachisaadha.", "Address, kebele, neighbourhood and area (m²) are required."], "በመላክ ላይ…": ["Ergaa jira…", "Sending…"], "ተልኳል። አስተዳዳሪው ካጣራ በኋላ ይታያል።": ["Ergameera. Bulchaan erga mirkaneessee booda mul'ata.", "Sent. It will appear after the admin checks it."], "አጠቃላይ ጥያቄ": ["Gaaffii waliigalaa", "General request"], "መግባት አልተቻለም፦ ": ["Seenuun hin danda'amne: ", "Sign-in failed: "]};
+let lang = "am"; try { lang = localStorage.getItem("lang") || "am"; } catch (e) {}
+const t = k => lang === "am" || !D[k] ? k : D[k][lang === "om" ? 0 : 1];
+const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+for (let n; (n = walk.nextNode());) { const k = n.textContent.trim(); if (D[k]) n.textContent = t(k) + " "; }
+for (const e of document.querySelectorAll("input[placeholder]")) e.placeholder = t(e.placeholder);
+const ls = document.getElementById("lang"); ls.value = lang;
+ls.onchange = () => { try { localStorage.setItem("lang", ls.value); } catch (e) {} location.reload(); };
 const db = getFirestore(app), auth = getAuth(app);
 const BROKER = "0926327684";
 const HOUSE = "ቤት / ቦታ", cats = [HOUSE, "መኪና", "ዕቃ", "አገልግሎት"];
@@ -89,7 +98,7 @@ const btn = (text, fn) => {
 };
 const img = (src, alt) => { const i = new Image(); i.src = src; i.alt = alt; return i; };
 
-for (const x of cats) { $("f").add(new Option(x, x)); $("c").add(new Option(x, x)); }
+for (const x of cats) { $("f").add(new Option(t(x), x)); $("c").add(new Option(t(x), x)); }
 function tab(n) { for (const x of [1, 2, 3]) $("v" + x).hidden = x !== n; }
 $("t1").onclick = () => tab(1);
 $("t2").onclick = () => tab(2);
@@ -98,40 +107,40 @@ $("t3").onclick = () => tab(3);
 // ገዢ
 let shown = [];
 function ask(box, name) {
-  const f = [["የሚፈልጉትን ይጻፉ", "text"], ["አቅሜ እስከ (ብር)", "number"], ["የሚፈልጉት አድራሻ", "text"], ["የሚፈልጉት ቀበሌ", "text"], ["ስልክ ቁጥርዎ", "tel"], ["የሚፈልጉት ስፋት በካሬ ሜትር (m²)", "number"]]
+  const f = [[t("የሚፈልጉትን ይጻፉ"), "text"], [t("አቅሜ እስከ (ብር)"), "number"], [t("የሚፈልጉት አድራሻ"), "text"], [t("የሚፈልጉት ቀበሌ"), "text"], [t("ስልክ ቁጥርዎ"), "tel"], [t("የሚፈልጉት ስፋት በካሬ ሜትር (m²)"), "number"]]
     .map(([p, t]) => { const e = el("input"); e.placeholder = p; e.type = t; return e; });
   const m = el("p"), cat = el("select");
-  for (const x of cats) cat.add(new Option(x, x));
+  for (const x of cats) cat.add(new Option(t(x), x));
   cat.onchange = () => { for (const e of [f[2], f[3], f[5]]) { e.hidden = cat.value !== HOUSE; if (e.hidden) e.value = ""; } };
   cat.onchange();
-  box.replaceChildren(cat, ...f.slice(0, 4), f[5], f[4], btn("ላክ", async () => {
+  box.replaceChildren(cat, ...f.slice(0, 4), f[5], f[4], btn(t("ላክ"), async () => {
     const [want, am, k, pl, ph, a] = f.map(e => e.value.trim());
-    if (!want || !am || !ph || (cat.value === HOUSE && (!k || !pl || !(a > 0)))) { m.textContent = "ሁሉንም ይሙሉ።"; return; }
+    if (!want || !am || !ph || (cat.value === HOUSE && (!k || !pl || !(a > 0)))) { m.textContent = t("ሁሉንም ይሙሉ።"); return; }
     await addDoc(collection(db, "requests"), { n: cat.value, want, am, k, pl: a ? pl + " · " + a + " m²" : pl, ph, at: serverTimestamp() });
-    box.replaceChildren(el("p", "ጥያቄዎ ተልኳል።"));
+    box.replaceChildren(el("p", t("ጥያቄዎ ተልኳል።")));
   }), m);
 }
 function draw() {
   const a = shown.filter(i => !$("f").value || i.c === $("f").value);
   $("list").replaceChildren(...a.map(i => {
     const d = el("article"), box = el("div");
-    d.append(el("strong", i.n), el("div", Number(i.pr).toLocaleString() + " ብር"),
-      el("div", i.c + (i.k ? " · አድራሻ፦ " + i.k : "") + (i.s ? " · ቀበሌ፦ " + i.s : "")),
-      el("div", "ስልክ፦ " + BROKER));
-    if (i.pic) d.append(img(i.pic, "ፎቶ"));
-    d.append(btn("ፈልጌዋለሁ", async () => {
-      const l = el("a", "ይደውሉ፦ " + BROKER); l.href = "tel:" + BROKER;
-      box.replaceChildren(l, el("div", "ኮሚሽን፦ ገዢ 2%፣ ሻጭ 2%"));
+    d.append(el("strong", i.n), el("div", Number(i.pr).toLocaleString() + " " + t("ብር")),
+      el("div", t(i.c) + (i.k ? " · " + t("አድራሻ") + "፦ " + i.k : "") + (i.s ? " · " + t("ቀበሌ") + "፦ " + i.s : "")),
+      el("div", t("ስልክ፦ ") + BROKER));
+    if (i.pic) d.append(img(i.pic, t("ፎቶ")));
+    d.append(btn(t("ፈልጌዋለሁ"), async () => {
+      const l = el("a", t("ይደውሉ፦ ") + BROKER); l.href = "tel:" + BROKER;
+      box.replaceChildren(l, el("div", t("ኮሚሽን፦ ገዢ 2%፣ ሻጭ 2%")));
     }), box);
     return d;
   }));
-  if (!a.length) $("list").textContent = "ምንም አልተገኘም።";
+  if (!a.length) $("list").textContent = t("ምንም አልተገኘም።");
 }
 $("f").onchange = draw;
-$("want").onclick = () => ask($("wf"), "አጠቃላይ ጥያቄ");
+$("want").onclick = () => ask($("wf"), t("አጠቃላይ ጥያቄ"));
 onSnapshot(collection(db, "public"),
   s => { shown = s.docs.map(d => ({ id: d.id, ...d.data() })); draw(); },
-  e => { $("list").textContent = "መጫን አልተቻለም፦ " + e.code; });
+  e => { $("list").textContent = t("መጫን አልተቻለም፦ ") + e.code; });
 
 // ሻጭ
 async function shrink(file) {
@@ -149,17 +158,17 @@ async function shrink(file) {
 $("add").onclick = async () => {
   const [c, n, pr, k, s, ph] = ["c", "n", "pr", "k", "s", "ph"].map(x => $(x).value.trim());
   const m = $("m");
-  if (!n || !pr || !ph) { m.textContent = "ርዕስ፣ ዋጋና ስልክ ያስገቡ።"; return; }
+  if (!n || !pr || !ph) { m.textContent = t("ርዕስ፣ ዋጋና ስልክ ያስገቡ።"); return; }
   const sp = $("sp").value.trim(), a = $("a").value.trim();
-  if (c === HOUSE && (!k || !s || !sp || !(a > 0))) { m.textContent = "አድራሻ፣ ቀበሌ፣ ሰፈርና ስፋት (m²) ያስፈልጋሉ።"; return; }
+  if (c === HOUSE && (!k || !s || !sp || !(a > 0))) { m.textContent = t("አድራሻ፣ ቀበሌ፣ ሰፈርና ስፋት (m²) ያስፈልጋሉ።"); return; }
   const place = c === HOUSE ? s + " · ሰፈር፦ " + sp + " · " + a + " m²" : "";
-  $("add").disabled = true; m.textContent = "በመላክ ላይ…";
+  $("add").disabled = true; m.textContent = t("በመላክ ላይ…");
   try {
     const pic = await shrink($("pic").files[0]), map = await shrink($("map").files[0]);
     await addDoc(collection(db, "listings"), { c, n, pr, k, s: place, ph, pic, map, at: serverTimestamp() });
     for (const x of ["n", "pr", "k", "s", "sp", "a", "ph", "pic", "map"]) $(x).value = "";
-    m.textContent = "ተልኳል። አስተዳዳሪው ካጣራ በኋላ ይታያል።";
-  } catch (e) { m.textContent = "አልተሳካም፦ " + (e.code || e.message); }
+    m.textContent = t("ተልኳል። አስተዳዳሪው ካጣራ በኋላ ይታያል።");
+  } catch (e) { m.textContent = t("አልተሳካም፦ ") + (e.code || e.message); }
   $("add").disabled = false;
 };
 
@@ -173,7 +182,7 @@ function sellers() {
     const d = el("article"), live = shown.some(p => p.id === x.id);
     d.append(el("strong", x.n), el("div", x.c + " · " + x.pr + " ብር"),
       el("div", "ሻጭ፦ " + x.ph + (x.c === HOUSE ? " · አድራሻ፦ " + (x.k || "-") + " · ቀበሌ፦ " + (x.s || "-") : "")));
-    if (x.pic) d.append(el("div", "ፎቶ"), img(x.pic, "ፎቶ"));
+    if (x.pic) d.append(el("div", t("ፎቶ")), img(x.pic, t("ፎቶ")));
     if (x.c === HOUSE) d.append(el("div", x.map ? "ካርታ" : "ካርታ የለውም"));
     if (x.map) d.append(img(x.map, "ካርታ"));
     d.append(btn(live ? "ፈቃድ ሰርዝ" : "ለገዢ ፍቀድ", async () => {
@@ -194,7 +203,7 @@ onAuthStateChanged(auth, user => {
   $("rq").replaceChildren(); $("sl").replaceChildren();
   $("login").hidden = !!user; $("panel").hidden = !user;
   if (!user) return;
-  const fail = e => { $("sl").textContent = "መጫን አልተቻለም፦ " + e.code; };
+  const fail = e => { $("sl").textContent = t("መጫን አልተቻለም፦ ") + e.code; };
   stops.push(onSnapshot(collection(db, "listings"), s => {
     all = s.docs.map(d => ({ id: d.id, ...d.data() })); sellers();
   }, fail));
@@ -203,7 +212,7 @@ onAuthStateChanged(auth, user => {
     $("rq").replaceChildren(...s.docs.map(q => {
       const r = q.data(), d = el("article");
       d.append(el("strong", r.n), el("div", "ፍላጎት፦ " + r.want), el("div", "አቅም፦ " + r.am + " ብር"),
-        ...(r.k ? [el("div", "አድራሻ፦ " + r.k + " · ቀበሌ፦ " + r.pl)] : []), el("div", "ስልክ፦ " + r.ph),
+        ...(r.k ? [el("div", "አድራሻ፦ " + r.k + " · ቀበሌ፦ " + r.pl)] : []), el("div", t("ስልክ፦ ") + r.ph),
         btn("አጥፋ", async () => { if (confirm("ይጥፋ?")) await deleteDoc(q.ref); }));
       return d;
     }));
@@ -212,7 +221,7 @@ onAuthStateChanged(auth, user => {
 $("in").onclick = async () => {
   $("lm").textContent = "";
   try { await signInWithEmailAndPassword(auth, $("em").value.trim(), $("pw").value); $("pw").value = ""; }
-  catch (e) { $("lm").textContent = "መግባት አልተቻለም፦ " + e.code; }
+  catch (e) { $("lm").textContent = t("መግባት አልተቻለም፦ ") + e.code; }
 };
 $("out").onclick = () => signOut(auth);
 </script>
