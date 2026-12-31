@@ -29,6 +29,7 @@ img{display:block;max-width:100%}
   <button id="want">የምፈልገውን ልንገራችሁ</button><div id="wf"></div>
   <select id="f"><option value="">ሁሉም ዓይነት</option></select>
   <div id="list">በመጫን ላይ…</div>
+  <div id="soldbox" hidden><h2>ተሽጧል</h2><div id="sold"></div></div>
 </section>
 
 <section id="v2" hidden>
@@ -56,8 +57,13 @@ img{display:block;max-width:100%}
   </div>
   <div id="panel" hidden>
     <button id="out">ውጣ</button>
-    <h2>የገዢ ጥያቄዎች</h2><div id="rq"></div>
-    <h2>ሻጮች</h2><div id="sl"></div>
+    <div id="adm">
+      <h2>የገዢ ጥያቄዎች <span id="rc"></span></h2><div id="rq"></div>
+      <h2>ሻጮች <span id="sc"></span></h2><div id="sl"></div>
+      <h2>የድርጅቱ ሰራተኞች</h2>
+      <input id="se" type="email" placeholder="የሰራተኛ ኢሜይል"><button id="sadd">ሰራተኛ ጨምር</button><div id="st"></div>
+    </div>
+    <div id="work" hidden><h2>ለሰራተኞች የቀረቡ</h2><div id="wl"></div></div>
   </div>
 </section>
 
@@ -74,7 +80,7 @@ const app = initializeApp({
   messagingSenderId: "483155555573",
   appId: "1:483155555573:web:f84d2ca020e3651b3e41bc"
 });
-const D = {"አድራሻ ያስገቡ።": ["Teessoo galchaa.", "Enter the address."], "አገናኝ ገበያ": ["Gabaa Walquunnamsiisaa", "Agenagn Market"], "ገዢ": ["Bitaa", "Buyer"], "ሻጭ": ["Gurguraa", "Seller"], "አስተዳዳሪ": ["Bulchaa", "Admin"], "የምፈልገውን ልንገራችሁ": ["Waanan barbaadu isinitti haa himu", "Tell us what you need"], "ሁሉም ዓይነት": ["Gosa hunda", "All types"], "በመጫን ላይ…": ["Fe'aa jira…", "Loading…"], "ቤት / ቦታ": ["Mana / Lafa", "House / Land"], "መኪና": ["Konkolaataa", "Car"], "ዕቃ": ["Meeshaa", "Goods"], "አገልግሎት": ["Tajaajila", "Service"], "ርዕስ (ምን ይሸጣል?)": ["Mata duree (maal gurgurta?)", "Title (what are you selling?)"], "ዋጋ (ብር)": ["Gatii (Birrii)", "Price (Birr)"], "አድራሻ": ["Teessoo", "Address"], "ቀበሌ": ["Ganda", "Kebele"], "ሰፈር (ልዩ ቦታ)": ["Naannoo addaa", "Neighbourhood (special place)"], "ስፋት በካሬ ሜትር (m²)": ["Bal'ina (m²)", "Area (m²)"], "የሻጭ ስልክ": ["Bilbila gurguraa", "Seller phone"], "የዕቃው ፎቶ": ["Suuraa meeshaa", "Item photo"], "የካርታ ፎቶ (ካለ)": ["Suuraa kaartaa (yoo jiraate)", "Map photo (if any)"], "ኮሚሽን፦ ገዢ 2%፣ ሻጭ 2%": ["Komishiinii: Bitaa 2%, Gurguraa 2%", "Commission: buyer 2%, seller 2%"], "መዝግብ": ["Galmeessi", "Submit"], "ኢሜይል": ["Imeelii", "Email"], "የይለፍ ቃል": ["Jecha icciitii", "Password"], "ግባ": ["Seeni", "Sign in"], "ውጣ": ["Ba'i", "Sign out"], "የገዢ ጥያቄዎች": ["Gaaffii bitootaa", "Buyer requests"], "ሻጮች": ["Gurgurtoota", "Sellers"], "የሚፈልጉትን ይጻፉ": ["Waan barbaaddan barreessaa", "Write what you need"], "አቅሜ እስከ (ብር)": ["Dandeettiin koo hanga (Birrii)", "My budget up to (Birr)"], "የሚፈልጉት አድራሻ": ["Teessoo barbaaddan", "Preferred address"], "የሚፈልጉት ቀበሌ": ["Ganda barbaaddan", "Preferred kebele"], "ስልክ ቁጥርዎ": ["Lakkoofsa bilbilaa keessan", "Your phone number"], "የሚፈልጉት ስፋት በካሬ ሜትር (m²)": ["Bal'ina barbaaddan (m²)", "Area you want (m²)"], "ላክ": ["Ergi", "Send"], "ሁሉንም ይሙሉ።": ["Hunda guutaa.", "Please fill in everything."], "ጥያቄዎ ተልኳል።": ["Gaaffiin keessan ergameera.", "Your request was sent."], "ብር": ["Birrii", "Birr"], "ስልክ፦ ": ["Bilbila: ", "Phone: "], "ፎቶ": ["Suuraa", "Photo"], "ፈልጌዋለሁ": ["Nan barbaada", "I want this"], "ይደውሉ፦ ": ["Bilbilaa: ", "Call: "], "ምንም አልተገኘም።": ["Homaa hin argamne.", "Nothing found."], "መጫን አልተቻለም፦ ": ["Fe'uun hin danda'amne: ", "Could not load: "], "አልተሳካም፦ ": ["Hin milkoofne: ", "Failed: "], "ርዕስ፣ ዋጋና ስልክ ያስገቡ።": ["Mata duree, gatii fi bilbila galchaa.", "Enter title, price and phone."], "አድራሻ፣ ቀበሌ፣ ሰፈርና ስፋት (m²) ያስፈልጋሉ።": ["Teessoo, ganda, naannoo fi bal'inni (m²) barbaachisaadha.", "Address, kebele, neighbourhood and area (m²) are required."], "በመላክ ላይ…": ["Ergaa jira…", "Sending…"], "ተልኳል። አስተዳዳሪው ካጣራ በኋላ ይታያል።": ["Ergameera. Bulchaan erga mirkaneessee booda mul'ata.", "Sent. It will appear after the admin checks it."], "አጠቃላይ ጥያቄ": ["Gaaffii waliigalaa", "General request"], "መግባት አልተቻለም፦ ": ["Seenuun hin danda'amne: ", "Sign-in failed: "]};
+const D = {"ተሽጧል": ["Gurgurameera", "Sold"], "አድራሻ ያስገቡ።": ["Teessoo galchaa.", "Enter the address."], "አገናኝ ገበያ": ["Gabaa Walquunnamsiisaa", "Agenagn Market"], "ገዢ": ["Bitaa", "Buyer"], "ሻጭ": ["Gurguraa", "Seller"], "አስተዳዳሪ": ["Bulchaa", "Admin"], "የምፈልገውን ልንገራችሁ": ["Waanan barbaadu isinitti haa himu", "Tell us what you need"], "ሁሉም ዓይነት": ["Gosa hunda", "All types"], "በመጫን ላይ…": ["Fe'aa jira…", "Loading…"], "ቤት / ቦታ": ["Mana / Lafa", "House / Land"], "መኪና": ["Konkolaataa", "Car"], "ዕቃ": ["Meeshaa", "Goods"], "አገልግሎት": ["Tajaajila", "Service"], "ርዕስ (ምን ይሸጣል?)": ["Mata duree (maal gurgurta?)", "Title (what are you selling?)"], "ዋጋ (ብር)": ["Gatii (Birrii)", "Price (Birr)"], "አድራሻ": ["Teessoo", "Address"], "ቀበሌ": ["Ganda", "Kebele"], "ሰፈር (ልዩ ቦታ)": ["Naannoo addaa", "Neighbourhood (special place)"], "ስፋት በካሬ ሜትር (m²)": ["Bal'ina (m²)", "Area (m²)"], "የሻጭ ስልክ": ["Bilbila gurguraa", "Seller phone"], "የዕቃው ፎቶ": ["Suuraa meeshaa", "Item photo"], "የካርታ ፎቶ (ካለ)": ["Suuraa kaartaa (yoo jiraate)", "Map photo (if any)"], "ኮሚሽን፦ ገዢ 2%፣ ሻጭ 2%": ["Komishiinii: Bitaa 2%, Gurguraa 2%", "Commission: buyer 2%, seller 2%"], "መዝግብ": ["Galmeessi", "Submit"], "ኢሜይል": ["Imeelii", "Email"], "የይለፍ ቃል": ["Jecha icciitii", "Password"], "ግባ": ["Seeni", "Sign in"], "ውጣ": ["Ba'i", "Sign out"], "የገዢ ጥያቄዎች": ["Gaaffii bitootaa", "Buyer requests"], "ሻጮች": ["Gurgurtoota", "Sellers"], "የሚፈልጉትን ይጻፉ": ["Waan barbaaddan barreessaa", "Write what you need"], "አቅሜ እስከ (ብር)": ["Dandeettiin koo hanga (Birrii)", "My budget up to (Birr)"], "የሚፈልጉት አድራሻ": ["Teessoo barbaaddan", "Preferred address"], "የሚፈልጉት ቀበሌ": ["Ganda barbaaddan", "Preferred kebele"], "ስልክ ቁጥርዎ": ["Lakkoofsa bilbilaa keessan", "Your phone number"], "የሚፈልጉት ስፋት በካሬ ሜትር (m²)": ["Bal'ina barbaaddan (m²)", "Area you want (m²)"], "ላክ": ["Ergi", "Send"], "ሁሉንም ይሙሉ።": ["Hunda guutaa.", "Please fill in everything."], "ጥያቄዎ ተልኳል።": ["Gaaffiin keessan ergameera.", "Your request was sent."], "ብር": ["Birrii", "Birr"], "ስልክ፦ ": ["Bilbila: ", "Phone: "], "ፎቶ": ["Suuraa", "Photo"], "ፈልጌዋለሁ": ["Nan barbaada", "I want this"], "ይደውሉ፦ ": ["Bilbilaa: ", "Call: "], "ምንም አልተገኘም።": ["Homaa hin argamne.", "Nothing found."], "መጫን አልተቻለም፦ ": ["Fe'uun hin danda'amne: ", "Could not load: "], "አልተሳካም፦ ": ["Hin milkoofne: ", "Failed: "], "ርዕስ፣ ዋጋና ስልክ ያስገቡ።": ["Mata duree, gatii fi bilbila galchaa.", "Enter title, price and phone."], "አድራሻ፣ ቀበሌ፣ ሰፈርና ስፋት (m²) ያስፈልጋሉ።": ["Teessoo, ganda, naannoo fi bal'inni (m²) barbaachisaadha.", "Address, kebele, neighbourhood and area (m²) are required."], "በመላክ ላይ…": ["Ergaa jira…", "Sending…"], "ተልኳል። አስተዳዳሪው ካጣራ በኋላ ይታያል።": ["Ergameera. Bulchaan erga mirkaneessee booda mul'ata.", "Sent. It will appear after the admin checks it."], "አጠቃላይ ጥያቄ": ["Gaaffii waliigalaa", "General request"], "መግባት አልተቻለም፦ ": ["Seenuun hin danda'amne: ", "Sign-in failed: "]};
 let lang = "am"; try { lang = localStorage.getItem("lang") || "am"; } catch (e) {}
 const t = k => lang === "am" || !D[k] ? k : D[k][lang === "om" ? 0 : 1];
 const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -121,7 +127,15 @@ function ask(box, name) {
   }), m);
 }
 function draw() {
-  const a = shown.filter(i => !$("f").value || i.c === $("f").value);
+  const done = shown.filter(i => i.sold && (!$("f").value || i.c === $("f").value));
+  $("soldbox").hidden = !done.length;
+  $("sold").replaceChildren(...done.map(i => {
+    const d = el("article");
+    d.append(el("strong", i.n), el("div", t(i.c)), el("div", "✅ " + t("ተሽጧል")));
+    if (i.pic) d.append(img(i.pic, t("ፎቶ")));
+    return d;
+  }));
+  const a = shown.filter(i => !i.sold && !$("f").value || i.c === $("f").value);
   $("list").replaceChildren(...a.map(i => {
     const d = el("article"), box = el("div");
     d.append(el("strong", i.n), el("div", Number(i.pr).toLocaleString() + " " + t("ብር")),
@@ -178,48 +192,103 @@ const land = () => { const on = $("c").value === HOUSE; for (const x of ["ml", "
 $("c").onchange = land; land();
 
 // አስተዳዳሪ
-let stops = [], all = [];
+let stops = [], all = [], inReview = [], seen = 0;
+const time = x => (x.at?.seconds || 0) * 1000;
+const fresh = x => time(x) > seen ? "🆕 አዲስ · " : "";
+const when = x => el("div", fresh(x) + (time(x) ? new Date(time(x)).toLocaleString() : ""));
+const count = a => "(" + a.length + " · አዲስ " + a.filter(x => time(x) > seen).length + ")";
 function sellers() {
+  $("sc").textContent = count(all);
   $("sl").replaceChildren(...all.map(x => {
-    const d = el("article"), live = shown.some(p => p.id === x.id);
-    d.append(el("strong", x.n), el("div", x.c + " · " + x.pr + " ብር"),
+    const d = el("article"), live = shown.some(p => p.id === x.id), staffed = inReview.some(p => p.id === x.id);
+    d.append(when(x), el("strong", x.n), el("div", x.c + " · " + x.pr + " ብር"),
       el("div", "ሻጭ፦ " + x.ph + " · አድራሻ፦ " + (x.k || "-") + (x.c === HOUSE ? " · ቀበሌ፦ " + (x.s || "-") : "")));
     if (x.pic) d.append(el("div", t("ፎቶ")), img(x.pic, t("ፎቶ")));
     if (x.c === HOUSE) d.append(el("div", x.map ? "ካርታ" : "ካርታ የለውም"));
     if (x.map) d.append(img(x.map, "ካርታ"));
-    d.append(btn(live ? "ፈቃድ ሰርዝ" : "ለገዢ ፍቀድ", async () => {
+    const copy = { c: x.c, n: x.n, pr: x.pr, k: x.k, s: x.s, pic: x.pic };
+    d.append(btn(staffed ? "ከሰራተኞች አንሳ" : "ለሰራተኞች አሳይ", async () => {
+      const r = doc(db, "review", x.id);
+      if (staffed) { await deleteDoc(doc(db, "public", x.id)); await deleteDoc(r); }
+      else await setDoc(r, copy);
+    }));
+    if (staffed || live) d.append(btn(live ? "ፈቃድ ሰርዝ" : "ለገዢ ፍቀድ", async () => {
       const r = doc(db, "public", x.id);
       if (live) await deleteDoc(r);
-      else await setDoc(r, { c: x.c, n: x.n, pr: x.pr, k: x.k, s: x.s, pic: x.pic });
+      else await setDoc(r, copy);
       sellers();
-    }), btn("አጥፋ", async () => {
+    }));
+    if (live) {
+      const sold = shown.find(p => p.id === x.id).sold;
+      d.append(btn(sold ? "ተሽጧልን ሰርዝ" : "ተሽጧል በል", async () => {
+        await setDoc(doc(db, "public", x.id), { ...copy, sold: !sold });
+      }));
+    }
+    d.append(btn("አጥፋ", async () => {
       if (!confirm("ይጥፋ?")) return;
       await deleteDoc(doc(db, "public", x.id));
+      await deleteDoc(doc(db, "review", x.id));
       await deleteDoc(doc(db, "listings", x.id));
     }));
     return d;
   }));
 }
 onAuthStateChanged(auth, user => {
-  stops.forEach(f => f()); stops = []; all = [];
-  $("rq").replaceChildren(); $("sl").replaceChildren();
+  stops.forEach(f => f()); stops = []; all = []; inReview = [];
+  for (const x of ["rq", "sl", "st", "wl"]) $(x).replaceChildren();
   $("login").hidden = !!user; $("panel").hidden = !user;
+  $("adm").hidden = true; $("work").hidden = true;
   if (!user) return;
-  const fail = e => { $("sl").textContent = t("መጫን አልተቻለም፦ ") + e.code; };
+  try { seen = Number(localStorage.getItem("seen")) || 0; localStorage.setItem("seen", Date.now()); } catch (e) {}
+  const docs = s => s.docs.map(d => ({ id: d.id, ...d.data() }));
+  const fail = e => { $("work").hidden = false; $("wl").textContent = t("መጫን አልተቻለም፦ ") + e.code; };
+  const staffView = () => {
+    $("work").hidden = false;
+    stops.push(onSnapshot(collection(db, "review"), s => {
+      $("wl").replaceChildren(...docs(s).map(x => {
+        const d = el("article");
+        d.append(el("strong", x.n), el("div", x.c + " · " + x.pr + " ብር"),
+          el("div", "አድራሻ፦ " + (x.k || "-") + (x.s ? " · ቀበሌ፦ " + x.s : "")));
+        if (x.pic) d.append(img(x.pic, "ፎቶ"));
+        return d;
+      }));
+    }, fail));
+  };
+  const adminView = () => {
+    stops.push(onSnapshot(collection(db, "public"), () => setTimeout(sellers), fail));
+    stops.push(onSnapshot(collection(db, "review"), s => { inReview = docs(s); sellers(); }, fail));
+    stops.push(onSnapshot(collection(db, "staff"), s => {
+      $("st").replaceChildren(...s.docs.map(m => {
+        const d = el("article", m.id);
+        d.append(btn("አጥፋ", async () => { if (confirm("ይጥፋ?")) await deleteDoc(m.ref); }));
+        return d;
+      }));
+    }, fail));
+    stops.push(onSnapshot(collection(db, "requests"), s => {
+      const list = s.docs.map(q => ({ ref: q.ref, ...q.data() })).sort((a, b) => time(b) - time(a));
+      $("rc").textContent = count(list);
+      $("rq").replaceChildren(...list.map(r => {
+        const d = el("article");
+        d.append(when(r), el("strong", r.n), el("div", "ፍላጎት፦ " + r.want), el("div", "አቅም፦ " + r.am + " ብር"),
+          ...(r.k ? [el("div", "አድራሻ፦ " + r.k + " · ቀበሌ፦ " + r.pl)] : []), el("div", t("ስልክ፦ ") + r.ph),
+          btn("አጥፋ", async () => { if (confirm("ይጥፋ?")) await deleteDoc(r.ref); }));
+        return d;
+      }));
+    }, fail));
+  };
+  let isAdmin = false;
   stops.push(onSnapshot(collection(db, "listings"), s => {
-    all = s.docs.map(d => ({ id: d.id, ...d.data() })); sellers();
-  }, fail));
-  stops.push(onSnapshot(collection(db, "public"), () => setTimeout(sellers), fail));
-  stops.push(onSnapshot(collection(db, "requests"), s => {
-    $("rq").replaceChildren(...s.docs.map(q => {
-      const r = q.data(), d = el("article");
-      d.append(el("strong", r.n), el("div", "ፍላጎት፦ " + r.want), el("div", "አቅም፦ " + r.am + " ብር"),
-        ...(r.k ? [el("div", "አድራሻ፦ " + r.k + " · ቀበሌ፦ " + r.pl)] : []), el("div", t("ስልክ፦ ") + r.ph),
-        btn("አጥፋ", async () => { if (confirm("ይጥፋ?")) await deleteDoc(q.ref); }));
-      return d;
-    }));
-  }, fail));
+    all = docs(s).sort((a, b) => time(b) - time(a));
+    if (!isAdmin) { isAdmin = true; $("adm").hidden = false; adminView(); }
+    sellers();
+  }, e => e.code === "permission-denied" ? staffView() : fail(e)));
 });
+$("sadd").onclick = async () => {
+  const e = $("se").value.trim().toLowerCase();
+  if (!e.includes("@")) return;
+  try { await setDoc(doc(db, "staff", e), { at: serverTimestamp() }); $("se").value = ""; }
+  catch (x) { alert(t("አልተሳካም፦ ") + x.code); }
+};
 $("in").onclick = async () => {
   $("lm").textContent = "";
   try { await signInWithEmailAndPassword(auth, $("em").value.trim(), $("pw").value); $("pw").value = ""; }
