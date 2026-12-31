@@ -83,7 +83,7 @@ for (const e of document.querySelectorAll("input[placeholder]")) e.placeholder =
 const ls = document.getElementById("lang"); ls.value = lang;
 ls.onchange = () => { try { localStorage.setItem("lang", ls.value); } catch (e) {} location.reload(); };
 const db = getFirestore(app), auth = getAuth(app);
-const BROKER = "0926327684";
+const BROKER = "0926327684", BROKER2 = "0973791111";
 const HOUSE = "ቤት / ቦታ", cats = [HOUSE, "መኪና", "ዕቃ", "አገልግሎት"];
 const $ = id => document.getElementById(id);
 const el = (t, v = "") => { const e = document.createElement(t); e.textContent = v; return e; };
@@ -126,11 +126,12 @@ function draw() {
     const d = el("article"), box = el("div");
     d.append(el("strong", i.n), el("div", Number(i.pr).toLocaleString() + " " + t("ብር")),
       el("div", t(i.c) + (i.k ? " · " + t("አድራሻ") + "፦ " + i.k : "") + (i.s ? " · " + t("ቀበሌ") + "፦ " + i.s : "")),
-      el("div", t("ስልክ፦ ") + BROKER));
+      el("div", t("ስልክ፦ ") + BROKER + " / " + BROKER2));
     if (i.pic) d.append(img(i.pic, t("ፎቶ")));
     d.append(btn(t("ፈልጌዋለሁ"), async () => {
       const l = el("a", t("ይደውሉ፦ ") + BROKER); l.href = "tel:" + BROKER;
-      box.replaceChildren(l, el("div", t("ኮሚሽን፦ ገዢ 2%፣ ሻጭ 2%")));
+      const l2 = el("a", t("ይደውሉ፦ ") + BROKER2); l2.href = "tel:" + BROKER2;
+      box.replaceChildren(l, el("br"), l2, el("div", t("ኮሚሽን፦ ገዢ 2%፣ ሻጭ 2%")));
     }), box);
     return d;
   }));
