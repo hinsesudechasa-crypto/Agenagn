@@ -23,6 +23,7 @@ img{display:block;max-width:100%}
 <body>
 <select id="lang" aria-label="Language"><option value="am">አማርኛ</option><option value="om">Afaan Oromoo</option><option value="en">English</option></select>
 <h1>አማና አገናኝ ገበያ</h1>
+<details id="help"><summary></summary><ul></ul></details>
 <nav><button id="t1">ገዢ</button><button id="t2">ሻጭ</button><button id="t3">አስተዳዳሪ</button></nav>
 
 <section id="v1">
@@ -86,6 +87,14 @@ const t = k => lang === "am" || !D[k] ? k : D[k][lang === "om" ? 0 : 1];
 const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
 for (let n; (n = walk.nextNode());) { const k = n.textContent.trim(); if (D[k]) n.textContent = t(k) + " "; }
 for (const e of document.querySelectorAll("input[placeholder]")) e.placeholder = t(e.placeholder);
+const HELP = {
+  am: ["❓ አጠቃቀም", "ለመሸጥ፦ «ሻጭ»ን ይጫኑ፣ መረጃውንና ፎቶውን ያስገቡ፣ «መዝግብ» ይበሉ። አስተዳዳሪው ካጣራ በኋላ ይታያል።", "ለመግዛት፦ «ገዢ» ውስጥ ዕቃውን ይምረጡ፣ «ፈልጌዋለሁ» ብለው ይደውሉ።", "የሚፈልጉት ካልተገኘ፦ «የምፈልገውን ልንገራችሁ» ይበሉ።", "ኮሚሽን፦ ገዢ 2%፣ ሻጭ 2%"],
+  om: ["❓ Akkaataa itti fayyadamaa", "Gurguruuf: «Gurguraa» tuqaa, odeeffannoo fi suuraa galchaa, «Galmeessi» jedhaa. Bulchaan erga mirkaneessee booda mul'ata.", "Bituuf: «Bitataa» keessatti meeshaa filadhaa, «Nan barbaada» jedhaatii bilbilaa.", "Waan barbaaddan yoo dhabdan: «Waanan barbaadu isinitti haa himu» tuqaa.", "Komishiinii: Bitataa 2%, Gurguraa 2%"],
+  en: ["❓ How to use", "To sell: tap \"Seller\", enter the details and photo, then \"Submit\". It appears after the admin checks it.", "To buy: under \"Buyer\" choose an item, tap \"I want this\" and call.", "Can't find it? Tap \"Tell us what you need\".", "Commission: buyer 2%, seller 2%"]
+};
+const [title, ...steps] = HELP[lang] || HELP.am;
+document.querySelector("#help summary").textContent = title;
+document.querySelector("#help ul").replaceChildren(...steps.map(x => Object.assign(document.createElement("li"), { textContent: x })));
 const ls = document.getElementById("lang"); ls.value = lang;
 ls.onchange = () => { try { localStorage.setItem("lang", ls.value); } catch (e) {} location.reload(); };
 const db = getFirestore(app), auth = getAuth(app);
